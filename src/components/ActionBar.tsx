@@ -13,7 +13,10 @@ export interface ActionBarProps {
 }
 
 /**
- * 操作区：按钮按「状态 + 角色」渲染；批准按钮在审批人=起草人时不渲染并给出原因（AC4）。
+ * 操作区：按钮按「状态 + 角色」渲染。
+ * AC4 硬约束在 planActions 内实现：批准按钮的 visible 必须是
+ * isApprover && !isDrafter && !selfApproval，起草人身份一律不渲染「批准」，
+ * 并由 approveBlockReason 说明「起草人不能自批，请改派审批人」。
  */
 export function ActionBar({ task, currentUser, busy = false, onAction }: ActionBarProps) {
   const plan = planActions(task, currentUser);

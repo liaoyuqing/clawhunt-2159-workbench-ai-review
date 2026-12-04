@@ -69,3 +69,34 @@
 结论：红 → 绿，新增用例非恒真
 
 ===== 全部对照结束：4 组均红 → 绿 =====
+
+===== 第 5 轮返修追加（2026-12-04 23:22；45 用例版本，tests/review-detail.test.tsx 现为 10 例） =====
+
+对照 5：AC4 起草人拦截文案分支（tests/review-detail.test.tsx）
+改坏点：src\domain\permissions.ts 删除 [if (task.status === 'pending_approval' && isDrafter && !isApprover) { approveBlockReason = ... } else if] 中的起草人分支（批准可见性表达式保持不动）
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=1
+  FAIL  tests/review-detail.test.tsx > 详情页：批准按钮按角色渲染（AC4） > 当前用户=起草人、审批人为他人：由「起草人」判据不渲染「批准」，并提示改派审批人
+  Test Files  1 failed (1)
+  Tests  1 failed | 9 passed (10)
+判定：测试变红（exit 非 0），符合预期
+还原：src\domain\permissions.ts 已用备份覆盖，SHA-256 一致（6EA3CCE40189…）
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  10 passed (10)
+判定：测试变绿（exit 0）
+
+对照 6：AC4 批准按钮可见性（tests/review-detail.test.tsx）
+改坏点：src\domain\permissions.ts 把 [visible: isApprover && !isDrafter && !selfApproval,] 改为 [visible: true,]（批准按钮对所有角色都渲染）
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=1
+  FAIL  tests/review-detail.test.tsx > 详情页：批准按钮按角色渲染（AC4） > 当前用户是起草人且审批人=起草人时，L2 详情页不渲染「批准」并提示原因
+  FAIL  tests/review-detail.test.tsx > 详情页：批准按钮按角色渲染（AC4） > 当前用户=起草人、审批人为他人：由「起草人」判据不渲染「批准」，并提示改派审批人
+  Test Files  1 failed (1)
+  Tests  2 failed | 8 passed (10)
+判定：两条 AC4 用例同时变红，符合预期
+还原：src\domain\permissions.ts 已用备份覆盖，SHA-256 一致
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  10 passed (10)
+判定：测试变绿（exit 0）
+
+===== 全部对照结束：6 组均红 → 绿 =====

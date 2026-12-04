@@ -21,8 +21,13 @@ export interface ActionPlan {
 
 /**
  * 操作按钮按「状态 + 角色」计算可见性。
- * 核心规则：批准按钮仅在该单的审批人本人、且审批人与起草人不是同一人时渲染；
- * 审批人等于起草人时一律不渲染批准，并给出原因（AC4）。
+ *
+ * AC4 硬约束：批准按钮的可见性表达式必须显式排除起草人——
+ *   visible = isApprover && !isDrafter && !selfApproval
+ * 「当前用户是起草人、审批人是他人」时，不能只靠 isApprover=false 把按钮藏起来，
+ * 必须由 !isDrafter 这条起草人判据独立兜住；只有审批人本人、且他不是起草人、
+ * 也不是「审批人=起草人」的自审批单时才渲染「批准」。
+ * 审批阻断说明分两种：自审批（审批人=起草人）、起草人想批他人的单（需改派审批人）。
  */
 export function planActions(task: ReviewTask, currentUser: AppUser): ActionPlan {
   const actions: ActionState[] = [];
@@ -32,7 +37,9 @@ export function planActions(task: ReviewTask, currentUser: AppUser): ActionPlan 
   const selfApproval = Boolean(task.approverId) && task.approverId === task.drafterId;
   let approveBlockReason: string | undefined;
 
-  if (selfApproval && task.status !== 'effective' && (isApprover || isDrafter)) {
+  if (task.status === 'pending_approval' && isDrafter && !isApprover) {
+    approveBlockReason = '当前用户是本条起草人，起草人不能自批，请改派其他审批人后再审批。';
+  } else if (selfApproval && task.status !== 'effective' && (isApprover || isDrafter)) {
     approveBlockReason =
       '审批人与起草人为同一人，按双人复核规则不提供「批准」入口；请改派其他审批人后重新提交。';
   }
@@ -60,14 +67,17 @@ export function planActions(task: ReviewTask, currentUser: AppUser): ActionPlan 
     actions.push({
       key: 'approve',
       label: '批准',
-      visible: isApprover && !selfApproval,
+      // AC4：isDrafter 是独立且必须的判据，不能只靠 isApprover 隐藏按钮。
+      visible: isApprover && !isDrafter && !selfApproval,
       requiresOpinion: false,
       theme: 'primary',
       reason: selfApproval
         ? '审批人与起草人为同一人，不提供「批准」入口'
-        : isApprover
-          ? undefined
-          : '当前用户不是本条审批人',
+        : isDrafter
+          ? '当前用户是本条起草人，起草人不能自批，请改派审批人'
+          : isApprover
+            ? undefined
+            : '当前用户不是本条审批人',
     });
     actions.push({
       key: 'reject',
@@ -110,4 +120,3 @@ export function validateOpinion(actionKey: ReviewActionKey, opinion: string): st
   }
   return undefined;
 }
-

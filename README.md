@@ -86,8 +86,10 @@ docs/checks/     测试输出与截图证据
 | 待复核 | 是 | — | — | 复核通过、退回 |
 | 待审批 | — | 是且审批人≠起草人 | — | 批准、驳回 |
 | 待审批 | — | 是且审批人=起草人 | — | 仅驳回（不渲染「批准」并提示原因） |
+| 待审批 | — | — | 是（且非审批人） | 无可用操作，提示「起草人不能自批，请改派审批人」 |
 | 已退回 / 已驳回 | — | — | 是 | 重新提交 |
 
+- 批准按钮的可见性是 AC4 硬约束：`visible = isApprover && !isDrafter && !selfApproval`，即当前用户是起草人时一律不渲染「批准」，不能只靠 `isApprover === false` 偶合隐藏；拦截文案在 `planActions` 的 `approveBlockReason` 中给出。
 - 退回、驳回必须填写意见：意见为空或纯空白时提交按钮不可用，提交入口再做一次校验（双保险）。
 - 已生效单据右栏只读，保存按钮不可用。
 
@@ -110,12 +112,13 @@ docs/checks/     测试输出与截图证据
 ## 六、测试与证据
 
 ```bash
-npm test          # Vitest：单元 + 组件测试，共 43 个用例
+npm test          # Vitest：单元 + 组件测试，共 45 个用例
 npm run typecheck # tsc --noEmit
 npm run build     # 类型检查 + 生产构建
 npm run test:e2e  # Playwright：需先设置 PW_BASE_URL
 ```
 
+- 单元 / 组件测试不需要 `.env.local`，也不依赖任何 `VITE_APP_*` 环境变量：测试直接渲染页面组件并传入 props，不挂载会调用 `loadConfig(readViteEnv())` 的 `App`；配置用例则把显式构造的 env 对象传给 `loadConfig`（`tests/config.test.ts`）。因此 `npx vitest run` 在未配置环境变量的干净机器上同样全绿。
 - `docs/checks/unit-tests.log`：Vitest 全量输出（含每个用例名）。
 - `docs/checks/e2e-run.log`：Playwright 全量输出（8 个用例）。
 - `docs/checks/*.png`：列表页、已退回 / 驳回标签页、L0 / L1 / L2 详情页、审批人=起草人的截图。
@@ -129,7 +132,7 @@ E2E 说明：`playwright.config.ts` 在缺少 `PW_BASE_URL` 时直接抛 `Config
 | AC1 列表页可见 5 个标签页与 3 种颜色的级别标签 | `ReviewListPage` + `LevelTag` | `docs/checks/list-page.png`；`tests/review-list.test.tsx`；E2E 用例 1 |
 | AC2 详情页左右对比、差异高亮、顶部「不会自动对外发送」提示 | `ReviewDetailPage` + `DraftCompare` + `NoticeBanner` | `docs/checks/detail-l2.png`；`tests/review-detail.test.tsx`；E2E 用例 4 |
 | AC3 退回、驳回意见为空时无法提交 | `OpinionForm` + `validateOpinion` + mock 接口二次校验 | `tests/opinion-form.test.tsx`；E2E 用例 8 |
-| AC4 当前用户为起草人时 L2 详情页不渲染「批准」并提示原因 | `planActions` 的 selfApproval 分支 | `docs/checks/detail-l2-self-approval.png`；`tests/review-detail.test.tsx`；E2E 用例 6 |
+| AC4 当前用户为起草人时 L2 详情页不渲染「批准」并提示原因 | `planActions`：`visible = isApprover && !isDrafter && !selfApproval`，起草人分支给出拦截文案 | `docs/checks/detail-l2-self-approval.png`；`tests/review-detail.test.tsx`；E2E 用例 6 |
 
 每个 AC 都配了反向对照用例（填写意见后可提交、审批人≠起草人时「批准」存在、未变化字段不高亮、已退回与驳回确实合并在同一标签页），确保断言不是空转。
 

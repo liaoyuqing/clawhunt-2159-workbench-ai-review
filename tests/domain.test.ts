@@ -134,6 +134,17 @@ describe('操作可见性：批准按钮在审批人=起草人时一律不渲染
   it('非本条审批人看不到批准与驳回', () => {
     expect(visibleActions(task('task-2005'), user1002).map((action) => action.key)).toEqual([]);
   });
+
+  it('当前用户=起草人、审批人为他人：approve.visible 为 false 且原因点名起草人（AC4 硬约束）', () => {
+    const drafterView = { ...task('task-2007'), approverId: 'usr-1002' };
+    const plan = planActions(drafterView, user1001);
+    const approve = plan.actions.find((action) => action.key === 'approve')!;
+    expect(approve.visible).toBe(false);
+    expect(approve.reason).toContain('起草人不能自批');
+    expect(plan.approveBlockReason).toContain('起草人不能自批');
+    // 同一张单换成审批人视角即可批准，排除「整单不可批」的假绿。
+    expect(visibleActions(drafterView, user1002).map((action) => action.key)).toContain('approve');
+  });
 });
 
 describe('意见校验（AC3 的纯函数口径）', () => {

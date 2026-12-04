@@ -1,0 +1,17 @@
+[A-broken-drafter-reason] EXIT=1
+        Tests  1 failed | 9 passed (10)
+     Start at  23:22:01
+     Duration  37.70s (transform 12.93s, setup 650ms, collect 26.07s, tests 1.57s, environment 1.78s, prepare 291ms)
+  
+[B-broken-visible-true] EXIT=1
+        Tests  2 failed | 8 passed (10)
+     Start at  23:22:44
+     Duration  40.79s (transform 12.68s, setup 615ms, collect 24.91s, tests 1.54s, environment 1.92s, prepare 393ms)
+  
+restore-sha-equal=True sha=6EA3CCE40189
+[C-restored] EXIT=0
+        Tests  10 passed (10)
+     Start at  23:23:31
+     Duration  37.11s (transform 12.29s, setup 621ms, collect 25.16s, tests 1.56s, environment 1.57s, prepare 261ms)
+  
+DONE

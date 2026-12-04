@@ -78,7 +78,7 @@ describe('详情页：批准按钮按角色渲染（AC4）', () => {
     expect(screen.queryByTestId('approve-block-reason')).toBeNull();
   });
 
-  it('当前用户是起草人但审批人是别人时，同样不渲染「批准」', () => {
+  it('当前用户=起草人、审批人为他人：由「起草人」判据不渲染「批准」，并提示改派审批人', () => {
     // AC4 的字面场景：当前用户就是起草人，但审批人是别人（非自审批）。
     // MOCK_TASKS 里没有这种 L2 单（task-2007 的审批人等于起草人），这里以真实
     // 种子 task-2007 为底、仅把审批人换成他人：不新增全局种子，以免改变列表页
@@ -104,7 +104,27 @@ describe('详情页：批准按钮按角色渲染（AC4）', () => {
     expect(screen.queryByTestId('action-approve')).toBeNull();
     expect(screen.queryByRole('button', { name: '批准' })).toBeNull();
     expect(screen.queryByTestId('action-reject')).toBeNull();
-    // 非自审批场景，不应出现「审批人与起草人为同一人」的拦截说明
+    // 拦截文案必须点名「起草人」判据，而不是只靠 isApprover 偶合隐藏
+    const reason = screen.getByTestId('approve-block-reason').textContent ?? '';
+    expect(reason).toContain('起草人不能自批');
+    expect(reason).toContain('改派');
+  });
+
+  it('同一单据切到审批人视角即可批准：证明隐藏来自起草人判据而非 isApprover 单条件', () => {
+    // 与上一条同 task、同字段，仅把当前用户换成审批人 usr-1002：
+    // 同一张单可批准，说明上一条的「无批准」不是整单不可批，而是当前用户是起草人。
+    const approverView = { ...task('task-2007'), approverId: 'usr-1002' };
+    render(
+      <ReviewDetailPage
+        task={approverView}
+        users={MOCK_USERS}
+        currentUser={MOCK_USERS.find((user) => user.id === 'usr-1002')!}
+        onBack={vi.fn()}
+        onAction={vi.fn()}
+        onSaveDraft={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId('action-approve')).toBeInTheDocument();
     expect(screen.queryByTestId('approve-block-reason')).toBeNull();
   });
 });

@@ -1,29 +1,20 @@
-node.exe : (node:15408) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` i
-nstead.
-At line:1 char:1
-+ & "E:\node-v26/node.exe" "E:\node-v26/node_modules/npm/bin/npx-cli.js ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ((node:15408) [D...oks()` instead.:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-(Use `node --trace-deprecation ...` to show where the warning was created)
-[2m[WebServer] [22m(node:47228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+# Playwright E2E 全量输出（2026-12-04，PW_CHANNEL=msedge，8 例）
+# 构建已注入 VITE_APP_* 环境变量；PW_BASE_URL 由运行者提供
 
 Running 8 tests using 1 worker
 
-(node:33256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:36632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:33256) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
-(node:33256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:36632) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(node:36632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 [chromium] › e2e\review.spec.ts:4:3 › 工作台 AI 复核队列 › AC1 列表页：5 个标签页 + 三种级别标签颜色 (1.9s)
-  ok 2 [chromium] › e2e\review.spec.ts:25:3 › 工作台 AI 复核队列 › AC1 反向对照：已退回与驳回合并在同一标签页 (1.8s)
-  ok 3 [chromium] › e2e\review.spec.ts:40:3 › 工作台 AI 复核队列 › AC1 级别筛选：点 L2 后只剩 L2 的行 (678ms)
-  ok 4 [chromium] › e2e\review.spec.ts:52:3 › 工作台 AI 复核队列 › AC2 详情页：左右对比 + 差异高亮 + 顶部固定提示 (1.5s)
-  ok 5 [chromium] › e2e\review.spec.ts:69:3 › 工作台 AI 复核队列 › AC2 三种级别的详情页截图 (972ms)
-  ok 6 [chromium] › e2e\review.spec.ts:81:3 › 工作台 AI 复核队列 › AC4 审批人=起草人：L2 详情页不渲染「批准」并提示原因 (970ms)
-  ok 7 [chromium] › e2e\review.spec.ts:97:3 › 工作台 AI 复核队列 › AC4 反向对照：审批人≠起草人时「批准」按钮存在 (623ms)
-  ok 8 [chromium] › e2e\review.spec.ts:104:3 › 工作台 AI 复核队列 › AC3 退回：意见为空时提交按钮不可用，填写后可提交 (740ms)
+  ok 1 [chromium] › e2e\review.spec.ts:4:3 › 工作台 AI 复核队列 › AC1 列表页：5 个标签页 + 三种级别标签颜色 (1.6s)
+  ok 2 [chromium] › e2e\review.spec.ts:25:3 › 工作台 AI 复核队列 › AC1 反向对照：已退回与驳回合并在同一标签页 (1.2s)
+  ok 3 [chromium] › e2e\review.spec.ts:40:3 › 工作台 AI 复核队列 › AC1 级别筛选：点 L2 后只剩 L2 的行 (1.1s)
+  ok 4 [chromium] › e2e\review.spec.ts:52:3 › 工作台 AI 复核队列 › AC2 详情页：左右对比 + 差异高亮 + 顶部固定提示 (1.2s)
+  ok 5 [chromium] › e2e\review.spec.ts:69:3 › 工作台 AI 复核队列 › AC2 三种级别的详情页截图 (1.2s)
+  ok 6 [chromium] › e2e\review.spec.ts:81:3 › 工作台 AI 复核队列 › AC4 审批人=起草人：L2 详情页不渲染「批准」并提示原因 (1.1s)
+  ok 7 [chromium] › e2e\review.spec.ts:97:3 › 工作台 AI 复核队列 › AC4 反向对照：审批人≠起草人时「批准」按钮存在 (611ms)
+  ok 8 [chromium] › e2e\review.spec.ts:104:3 › 工作台 AI 复核队列 › AC3 退回：意见为空时提交按钮不可用，填写后可提交 (701ms)
 
-  8 passed (17.4s)
+  8 passed (18.5s)
