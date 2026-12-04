@@ -1,0 +1,37 @@
+{
+  "name": "clawhunt-2159-workbench-ai-review",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "工作台 AI 复核队列页（/workbench/ai-review）：收件箱、原稿对比与审批操作",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.1",
+    "tdesign-icons-react": "0.6.12",
+    "tdesign-react": "1.19.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@testing-library/jest-dom": "6.6.3",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/node": "20.19.9",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "jsdom": "25.0.1",
+    "typescript": "5.9.2",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}
