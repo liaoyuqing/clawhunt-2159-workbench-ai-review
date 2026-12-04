@@ -1,0 +1,51 @@
+反向对照实验（故意改坏 → 测试变红 → 还原 → 测试变绿）
+生成时间：2026-12-04；工程目录：C:/tmp/v2159（ASCII 路径，避免中文路径干扰 vitest）
+还原方式：每次实验后用交付仓库的无损副本（C:/tmp/ref2159，与 E: 工作根 repo 逐字节一致）里的同名文件覆盖回来并核对 SHA-256。
+
+===== 对照 1：AC3 意见必填校验（tests/opinion-form.test.tsx） =====
+改坏点：src\domain\permissions.ts 把 [if (!requiresOpinion(actionKey)) return undefined;] 改为 [return undefined;]
+命令：npx vitest run tests/opinion-form.test.tsx   exit_code=1
+  FAIL  tests/opinion-form.test.tsx > 退回 / 驳回：意见为空时无法提交（AC3） > OpinionForm 意见为空时提交按钮禁用，点击不会回调
+  FAIL  tests/opinion-form.test.tsx > 退回 / 驳回：意见为空时无法提交（AC3） > 只输入空格仍然禁用（不把空白当意见）
+  FAIL  tests/opinion-form.test.tsx > 退回 / 驳回：意见为空时无法提交（AC3） > ActionBar：待复核单点「退回」后弹出意见框，空意见不可提交
+  FAIL  tests/opinion-form.test.tsx > 退回 / 驳回：意见为空时无法提交（AC3） > ActionBar：待审批单点「驳回」后同样受意见校验约束
+  Test Files  1 failed (1)
+  Tests  4 failed | 4 passed (8)
+判定：测试变红（exit 非 0），符合预期
+还原：src\domain\permissions.ts 已用交付仓库版本覆盖，SHA-256 一致
+命令：npx vitest run tests/opinion-form.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  8 passed (8)
+判定：测试变绿（exit 0）
+结论：红 → 绿，用例非恒真
+
+===== 对照 2：AC4 审批人=起草人时不渲染批准（tests/review-detail.test.tsx） =====
+改坏点：src\domain\permissions.ts 把 [visible: isApprover && !selfApproval,] 改为 [visible: isApprover,]
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=1
+  FAIL  tests/review-detail.test.tsx > 详情页：批准按钮按角色渲染（AC4） > 当前用户是起草人且审批人=起草人时，L2 详情页不渲染「批准」并提示原因
+  Test Files  1 failed (1)
+  Tests  1 failed | 7 passed (8)
+判定：测试变红（exit 非 0），符合预期
+还原：src\domain\permissions.ts 已用交付仓库版本覆盖，SHA-256 一致
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  8 passed (8)
+判定：测试变绿（exit 0）
+结论：红 → 绿，用例非恒真
+
+===== 对照 3：AC2 字段级差异高亮（tests/review-detail.test.tsx） =====
+改坏点：src\domain\diff.ts 把 [const changed = !isSameValue(aiValue, currentValue);] 改为 [const changed = false;]
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=1
+  FAIL  tests/review-detail.test.tsx > 详情页：左右对比与差异高亮（AC2） > 变化字段整行高亮，并列出差异路径
+  FAIL  tests/review-detail.test.tsx > 详情页：左右对比与差异高亮（AC2） > 反向对照：未变化字段不高亮（已生效单只有工位数不同）
+  Test Files  1 failed (1)
+  Tests  2 failed | 6 passed (8)
+判定：测试变红（exit 非 0），符合预期
+还原：src\domain\diff.ts 已用交付仓库版本覆盖，SHA-256 一致
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  8 passed (8)
+判定：测试变绿（exit 0）
+结论：红 → 绿，用例非恒真
+
+===== 全部对照结束：3 组均红 → 绿 =====
