@@ -110,7 +110,7 @@ docs/checks/     测试输出与截图证据
 ## 六、测试与证据
 
 ```bash
-npm test          # Vitest：单元 + 组件测试，共 42 个用例
+npm test          # Vitest：单元 + 组件测试，共 43 个用例
 npm run typecheck # tsc --noEmit
 npm run build     # 类型检查 + 生产构建
 npm run test:e2e  # Playwright：需先设置 PW_BASE_URL

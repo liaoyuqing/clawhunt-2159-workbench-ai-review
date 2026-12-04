@@ -48,4 +48,24 @@
 判定：测试变绿（exit 0）
 结论：红 → 绿，用例非恒真
 
-===== 全部对照结束：3 组均红 → 绿 =====
+===== 3 组对照结束（本组之后追加对照 4） =====
+
+===== 对照 4：AC4 字面场景——当前用户是起草人、审批人是别人时也不渲染「批准」（tests/review-detail.test.tsx） =====
+背景：预检指出 AC4 用例缺「当前用户=起草人、审批人≠起草人」这条字面场景，遂新增用例「当前用户是起草人但审批人是别人时，同样不渲染「批准」」。
+改坏点：src\domain\permissions.ts 把 [visible: isApprover && !selfApproval,] 改为 [visible: true,]（批准按钮对所有角色都渲染）
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=1
+  × 详情页：批准按钮按角色渲染（AC4） > 当前用户是起草人且审批人=起草人时，L2 详情页不渲染「批准」并提示原因
+    → expected <button ...> to be null
+  × 详情页：批准按钮按角色渲染（AC4） > 当前用户是起草人但审批人是别人时，同样不渲染「批准」
+    → expected <button ...> to be null
+  Test Files  1 failed (1)
+  Tests  2 failed | 7 passed (9)
+判定：新用例与 task-2007 用例同时变红（2 条），符合预期
+还原：src\domain\permissions.ts 已用交付仓库版本覆盖，SHA-256 一致
+命令：npx vitest run tests/review-detail.test.tsx   exit_code=0
+  Test Files  1 passed (1)
+  Tests  9 passed (9)
+判定：测试变绿（exit 0）
+结论：红 → 绿，新增用例非恒真
+
+===== 全部对照结束：4 组均红 → 绿 =====
